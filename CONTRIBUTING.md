@@ -1,12 +1,41 @@
 # Contributing to ComposeCookBook
 
-ComposeCookBook is a gallery of Compose widgets, screens and demos. New work should
-follow the existing conventions so that the automated quality gates keep passing.
+Thanks for helping out! ComposeCookBook is a gallery of Compose widgets, screens and
+demos. All contributions are welcome — please read the
+[Code of Conduct](CODE_OF_CONDUCT.md) first and follow the conventions below so that the
+automated quality gates keep passing.
+
+## What to add and where
+
+- New widget, tool or UI element: add it to the **Widget screen** (or as a standalone
+  module under `components/`).
+- Feature showcase (Collapsing AppBar, BottomSheets, Dialogs, etc.): add it to
+  the **HomeScreen list**.
+- Demo UI: add it to the **Demo UI** section (or a dedicated module under `demos/`).
+- Avoid adding new icons or images unless they are really needed.
+- Everything you add must support **dark mode**, use `ComposeCookBookMaterial3Theme`
+  for new Material 3 screens, and include at least one `@Preview`.
+- Where practical, add a Roborazzi golden (see below) and a Robolectric Compose UI test
+  so the screen is covered without a device.
+
+## Local setup
+
+- JDK 17
+- Android SDK 37 (`compileSdk = 37`, see `buildSrc`)
+- Android Studio, or the Gradle wrapper from the command line:
+
+```bash
+./gradlew assembleDebug
+```
 
 ## Running the quality gates
 
+Formatting is enforced by [ktfmt](https://github.com/facebook/ktfmt)
+(`googleStyle()`, `maxWidth = 100`, applied to every module in the root
+`build.gradle.kts`).
+
 The four checks in [`.github/workflows/pr-quality.yml`](.github/workflows/pr-quality.yml)
-run on every push/PR to `master` and are intended to be registered as required branch
+run on every PR to `master` and are intended to be registered as required branch
 protection checks:
 
 | Job | Command | What it guards |
@@ -19,9 +48,10 @@ protection checks:
 Registering those four job ids as *required status checks* on `master` is a
 repository-settings action for the maintainer and is not automated from the workflow.
 
-Before opening a PR, run them locally:
+Before opening a pull request, format and run the checks locally:
 
 ```bash
+./gradlew ktfmtFormat
 ./gradlew build --continue
 ./gradlew ktfmtCheck
 ./gradlew testDebugUnitTest
@@ -29,15 +59,17 @@ Before opening a PR, run them locally:
 ./gradlew lintDebug --continue
 ```
 
-## Adding or changing a screen
+## Branches and pull requests
 
-- New demo screens belong in a dedicated module or the `app` Home list; new standalone
-  widgets belong under `components/`.
-- Use `ComposeCookBookMaterial3Theme` for new Material 3 screens; every screen needs at
-  least one `@Preview`.
-- Where practical, add a Roborazzi golden (see below) and a Robolectric Compose UI test
-  so the screen is covered without a device.
-- Keep the code formatted: run `./gradlew ktfmtFormat` before committing.
+1. Open or pick an issue first, so the change is discussed before it is built.
+2. Branch from `master`, with a short descriptive name such as
+   `fix/123-short-slug` or `feat/123-short-slug`.
+3. Keep the pull request focused on one issue, and link it (`Closes #123`).
+4. Fill in the pull request template: problem, solution, how to test, risks,
+   and the checklist.
+5. For UI changes, say which device/API level you tested, in light and dark
+   mode, and with gesture and 3-button navigation where relevant. Add
+   screenshots.
 
 ## Updating Golden Screenshots
 
@@ -81,3 +113,7 @@ regression.
 
 Screenshots are captured at `w360dp-h640dp` with `@Config(sdk = [35])`, in light and
 dark variants where the preview supports them.
+
+## Reporting security issues
+
+Please do not open a public issue. See [SECURITY.md](SECURITY.md).
