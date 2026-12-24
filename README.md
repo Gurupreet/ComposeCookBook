@@ -123,7 +123,9 @@ demo builds fine but the movie lists stay empty.
 - [Composables](https://composables.com/)
 
 ## Contribution Info
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for where new samples go, the local setup and the pull request checklist.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for where new samples go,
+the local setup, the PR quality gates, how to update Roborazzi golden screenshots, and the
+pull request checklist.
 
 
 ## Please Share & Star the repository to keep me motivated.
